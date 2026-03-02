@@ -1,0 +1,360 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&family=DM+Sans:wght@300;400;500&display=swap');
+
+/* ─── Root Variables ─── */
+:root {
+  --bg: #0a0a0f;
+  --surface: rgba(255, 255, 255, 0.04);
+  --border: rgba(255, 255, 255, 0.09);
+  --gold: #c9a96e;
+  --gold-light: #e8c98a;
+  --text-primary: #f0ece4;
+  --text-muted: rgba(240, 236, 228, 0.45);
+  --accent-glow: rgba(201, 169, 110, 0.15);
+}
+
+/* ─── Page Wrapper ─── */
+.page-wrapper {
+  min-height: 100vh;
+  background: var(--bg);
+  display: flex;
+  justify-content: center;
+  padding: 48px 20px;
+  font-family: 'DM Sans', sans-serif;
+  position: relative;
+  overflow: hidden;
+}
+
+/* ─── Background ─── */
+.bg-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  pointer-events: none;
+  animation: floatOrb 8s ease-in-out infinite;
+}
+.orb-1 {
+  width: 500px; height: 500px;
+  background: radial-gradient(circle, rgba(201, 169, 110, 0.10) 0%, transparent 70%);
+  top: -150px; right: -100px;
+}
+.orb-2 {
+  width: 400px; height: 400px;
+  background: radial-gradient(circle, rgba(100, 120, 200, 0.07) 0%, transparent 70%);
+  bottom: -100px; left: -80px;
+  animation-delay: -4s;
+}
+@keyframes floatOrb {
+  0%, 100% { transform: translateY(0px) scale(1); }
+  50%       { transform: translateY(-30px) scale(1.05); }
+}
+.grid-overlay {
+  position: absolute; inset: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+  background-size: 60px 60px;
+  pointer-events: none;
+}
+
+/* ─── Container ─── */
+.page-container {
+  width: 100%;
+  max-width: 720px;
+  position: relative;
+  z-index: 1;
+}
+
+/* ─── Header ─── */
+.page-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-bottom: 32px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--border);
+  position: relative;
+  animation: fadeInUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.page-header::after {
+  content: '';
+  position: absolute;
+  bottom: -1px; left: 0;
+  width: 60px; height: 2px;
+  background: linear-gradient(90deg, var(--gold), transparent);
+}
+
+.label-tag {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  color: var(--gold);
+  background: rgba(201, 169, 110, 0.1);
+  border: 1px solid rgba(201, 169, 110, 0.2);
+  padding: 3px 10px;
+  border-radius: 20px;
+  margin-bottom: 8px;
+}
+
+.title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2.4rem;
+  font-weight: 300;
+  color: var(--text-primary);
+  margin: 0 0 4px 0;
+  letter-spacing: 0.01em;
+  line-height: 1;
+}
+
+.subtitle {
+  margin: 0;
+  font-size: 12px;
+  color: var(--text-muted);
+  font-weight: 300;
+  letter-spacing: 0.05em;
+}
+
+/* ─── Create Button ─── */
+.btn-create {
+  height: 44px !important;
+  background: linear-gradient(135deg, var(--gold) 0%, #a07840 100%) !important;
+  color: #0a0a0f !important;
+  font-family: 'DM Sans', sans-serif !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.04em !important;
+  border-radius: 12px !important;
+  box-shadow: 0 4px 20px rgba(201, 169, 110, 0.25) !important;
+  transition: all 0.3s ease !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  flex-shrink: 0;
+}
+.btn-create:hover {
+  transform: translateY(-2px) !important;
+  box-shadow: 0 8px 28px rgba(201, 169, 110, 0.4) !important;
+}
+.btn-create mat-icon {
+  font-size: 18px !important;
+  width: 18px !important;
+  height: 18px !important;
+}
+
+/* ─── Customer List ─── */
+.customer-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* ─── Customer Card ─── */
+.customer-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 22px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  backdrop-filter: blur(10px);
+  box-shadow:
+    0 2px 20px rgba(0, 0, 0, 0.3),
+    inset 0 1px 0 rgba(255,255,255,0.05);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  animation: fadeInUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+  cursor: default;
+}
+
+.customer-card:hover {
+  border-color: rgba(201, 169, 110, 0.25);
+  background: rgba(255, 255, 255, 0.06);
+  transform: translateX(4px);
+  box-shadow:
+    0 4px 30px rgba(0, 0, 0, 0.4),
+    -3px 0 0 var(--gold),
+    inset 0 1px 0 rgba(255,255,255,0.07);
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ─── Avatar ─── */
+.avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, rgba(201,169,110,0.2), rgba(201,169,110,0.05));
+  border: 1px solid rgba(201,169,110,0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: var(--gold);
+  flex-shrink: 0;
+  transition: all 0.3s ease;
+}
+
+.customer-card:hover .avatar {
+  background: linear-gradient(135deg, rgba(201,169,110,0.3), rgba(201,169,110,0.1));
+  box-shadow: 0 0 16px rgba(201,169,110,0.2);
+}
+
+/* ─── Customer Info ─── */
+.customer-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.customer-name {
+  display: block;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--text-primary);
+  margin-bottom: 5px;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.customer-meta {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.meta-item {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  color: var(--text-muted);
+  font-weight: 300;
+}
+
+.meta-item mat-icon {
+  font-size: 13px !important;
+  width: 13px !important;
+  height: 13px !important;
+  color: rgba(201,169,110,0.5) !important;
+}
+
+/* ─── Card Actions ─── */
+.card-actions {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  flex-shrink: 0;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 4px;
+  overflow: hidden;
+}
+
+.actions-divider {
+  width: 1px;
+  height: 20px;
+  background: var(--border);
+  flex-shrink: 0;
+}
+
+.action-btn {
+  width: auto !important;
+  height: 34px !important;
+  padding: 0 10px !important;
+  border-radius: 8px !important;
+  transition: all 0.2s ease !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 4px !important;
+}
+
+.action-btn mat-icon {
+  font-size: 16px !important;
+  width: 16px !important;
+  height: 16px !important;
+  flex-shrink: 0;
+}
+
+.btn-label {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  display: none;
+}
+
+/* Show labels on wider cards */
+@media (min-width: 560px) {
+  .btn-label { display: inline; }
+}
+
+.btn-view {
+  color: rgba(100, 180, 255, 0.55) !important;
+}
+.btn-view:hover {
+  color: #64b4ff !important;
+  background: rgba(100, 180, 255, 0.09) !important;
+}
+.btn-view .btn-label { color: rgba(100, 180, 255, 0.55); }
+.btn-view:hover .btn-label { color: #64b4ff; }
+
+.btn-edit {
+  color: rgba(201, 169, 110, 0.55) !important;
+}
+.btn-edit:hover {
+  color: var(--gold) !important;
+  background: var(--accent-glow) !important;
+}
+.btn-edit .btn-label { color: rgba(201, 169, 110, 0.55); }
+.btn-edit:hover .btn-label { color: var(--gold); }
+
+.btn-delete {
+  color: rgba(232, 92, 92, 0.55) !important;
+}
+.btn-delete:hover {
+  color: #e85c5c !important;
+  background: rgba(232, 92, 92, 0.08) !important;
+}
+.btn-delete .btn-label { color: rgba(232, 92, 92, 0.55); }
+.btn-delete:hover .btn-label { color: #e85c5c; }
+
+/* ─── Empty State ─── */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 80px 20px;
+  text-align: center;
+  animation: fadeInUp 0.5s ease both;
+}
+
+.empty-state mat-icon {
+  font-size: 48px !important;
+  width: 48px !important;
+  height: 48px !important;
+  color: rgba(201,169,110,0.25) !important;
+  margin-bottom: 16px;
+}
+
+.empty-state p {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.5rem;
+  font-weight: 300;
+  color: var(--text-primary);
+  margin: 0 0 6px 0;
+}
+
+.empty-state span {
+  font-size: 13px;
+  color: var(--text-muted);
+  font-weight: 300;
+}

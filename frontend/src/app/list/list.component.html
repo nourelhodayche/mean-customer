@@ -1,0 +1,76 @@
+<div class="page-wrapper">
+
+  <!-- Background decorative elements -->
+  <div class="bg-orb orb-1"></div>
+  <div class="bg-orb orb-2"></div>
+  <div class="grid-overlay"></div>
+
+  <div class="page-container">
+
+    <!-- Header -->
+    <div class="page-header">
+      <div class="header-left">
+        <span class="label-tag">DIRECTORY</span>
+        <h1 class="title">Customers</h1>
+        <p class="subtitle">{{ customers?.length || 0 }} records found</p>
+      </div>
+      <button mat-raised-button class="btn-create" [routerLink]="['/create']">
+        <mat-icon>add</mat-icon>
+        New Customer
+      </button>
+    </div>
+
+    <!-- List -->
+    <div class="customer-list">
+      <div class="customer-card" *ngFor="let customer of customers; let i = index" [style.animation-delay]="i * 0.07 + 's'">
+
+        <div class="avatar">
+          {{ customer.name?.charAt(0)?.toUpperCase() }}
+        </div>
+
+        <!-- Info -->
+        <div class="customer-info">
+          <span class="customer-name">{{ customer.name }}</span>
+          <div class="customer-meta">
+            <span class="meta-item">
+              <mat-icon>mail_outline</mat-icon>
+              {{ customer.email }}
+            </span>
+            <br>
+            <span class="meta-item">
+              <mat-icon>phone_iphone</mat-icon>
+              {{ customer.phone }}
+            </span>
+          </div>
+        </div>
+
+        <!-- Actions -->
+        <div class="card-actions">
+          <button mat-icon-button class="action-btn btn-view" [routerLink]="['/details', customer._id]">
+            <mat-icon>visibility</mat-icon>
+            <span class="btn-label">View</span>
+          </button>
+          <div class="actions-divider"></div>
+          <button mat-icon-button class="action-btn btn-edit" [routerLink]="['/edit', customer._id]">
+            <mat-icon>edit</mat-icon>
+            <span class="btn-label">Edit</span>
+          </button>
+          <div class="actions-divider"></div>
+          <button mat-icon-button class="action-btn btn-delete" (click)="onDelete(customer)">
+            <mat-icon>delete_forever</mat-icon>
+            <span class="btn-label">Delete</span>
+          </button>
+        </div>
+
+      </div>
+
+      <!-- Empty State -->
+      <div class="empty-state" *ngIf="customers?.length === 0">
+        <mat-icon>group_off</mat-icon>
+        <p>No customers yet</p>
+        <span>Create your first customer to get started</span>
+      </div>
+
+    </div>
+  </div>
+</div>

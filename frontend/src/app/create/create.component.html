@@ -1,0 +1,65 @@
+<div class="page-wrapper">
+
+  <!-- Background decorative elements -->
+  <div class="bg-orb orb-1"></div>
+  <div class="bg-orb orb-2"></div>
+  <div class="grid-overlay"></div>
+
+  <div class="card-container">
+
+    <!-- Header -->
+    <div class="card-header">
+      <button mat-icon-button class="back-btn" [routerLink]="['/list']">
+        <mat-icon>arrow_back</mat-icon>
+      </button>
+      <div class="header-text">
+        <span class="label-tag">NEW CUSTOMER</span>
+        <h1 class="title">Create Customer</h1>
+      </div>
+      <div class="header-accent"></div>
+    </div>
+
+    <!-- Form Card -->
+    <div class="glass-card">
+      <form [formGroup]="form" (ngSubmit)="onSubmit()">
+
+        <div class="field-group">
+          <mat-form-field appearance="outline" class="custom-field">
+            <mat-label>Full Name</mat-label>
+            <input matInput placeholder="Anna Ettovska" formControlName="name">
+            <mat-icon matSuffix>person_outline</mat-icon>
+          </mat-form-field>
+        </div>
+
+        <div class="field-group">
+          <mat-form-field appearance="outline" class="custom-field">
+            <mat-label>Email Address</mat-label>
+            <input matInput placeholder="example@gmail.com" formControlName="email">
+            <mat-icon matSuffix>mail_outline</mat-icon>
+          </mat-form-field>
+        </div>
+
+        <div class="field-group">
+          <mat-form-field appearance="outline" class="custom-field">
+            <mat-label>Phone Number</mat-label>
+            <input matInput placeholder="+2126XXXX-XXXX" formControlName="phone">
+            <mat-icon matSuffix>phone_iphone</mat-icon>
+          </mat-form-field>
+        </div>
+
+        <div class="actions">
+          <button mat-raised-button type="submit" class="btn-save" [routerLink]="['/list']">
+            <mat-icon>check</mat-icon>
+            Save Customer
+          </button>
+          <button mat-button type="reset" class="btn-cancel" [routerLink]="['/list']">
+            <mat-icon>close</mat-icon>
+            Cancel
+          </button>
+        </div>
+
+      </form>
+    </div>
+
+  </div>
+</div>

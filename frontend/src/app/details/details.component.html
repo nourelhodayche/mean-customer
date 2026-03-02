@@ -1,0 +1,61 @@
+<div class="page-wrapper">
+  <div class="bg-orb orb-1"></div>
+  <div class="bg-orb orb-2"></div>
+  <div class="grid-overlay"></div>
+
+  <div class="page-container">
+
+    <!-- Back -->
+    <a class="back-link" [routerLink]="['/list']">
+      <mat-icon>arrow_back</mat-icon>
+      Back to list
+    </a>
+
+    <div *ngIf="customer" class="profile-card">
+
+      <!-- Top accent line -->
+      <div class="card-top-line"></div>
+
+      <!-- Avatar & Name -->
+      <div class="profile-hero">
+        <div class="avatar-ring">
+          <div class="avatar">{{ customer.name?.charAt(0)?.toUpperCase() }}</div>
+        </div>
+        <div class="profile-title">
+          <span class="label-tag">CUSTOMER PROFILE</span>
+          <h1 class="customer-name">{{ customer.name }}</h1>
+        </div>
+      </div>
+
+      <!-- Divider -->
+      <div class="divider"></div>
+
+      <!-- Details -->
+      <div class="details-grid">
+
+        <div class="detail-item">
+          <div class="detail-icon">
+            <mat-icon>mail_outline</mat-icon>
+          </div>
+          <div class="detail-content">
+            <span class="detail-label">Email Address</span>
+            <span class="detail-value">{{ customer.email }}</span>
+          </div>
+        </div>
+
+        <div class="detail-item">
+          <div class="detail-icon">
+            <mat-icon>phone_iphone</mat-icon>
+          </div>
+          <div class="detail-content">
+            <span class="detail-label">Phone Number</span>
+            <span class="detail-value">{{ customer.phone }}</span>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+</div>

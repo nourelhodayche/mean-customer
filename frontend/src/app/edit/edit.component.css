@@ -1,0 +1,305 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&family=DM+Sans:wght@300;400;500&display=swap');
+
+:root {
+  --bg: #0a0a0f;
+  --surface: rgba(255, 255, 255, 0.04);
+  --border: rgba(255, 255, 255, 0.09);
+  --gold: #c9a96e;
+  --gold-light: #e8c98a;
+  --text-primary: #f0ece4;
+  --text-muted: rgba(240, 236, 228, 0.45);
+  --accent-glow: rgba(201, 169, 110, 0.15);
+}
+
+/* ─── Page ─── */
+.page-wrapper {
+  min-height: 100vh;
+  background: var(--bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+  font-family: 'DM Sans', sans-serif;
+  position: relative;
+  overflow: hidden;
+}
+
+.bg-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  pointer-events: none;
+  animation: floatOrb 8s ease-in-out infinite;
+}
+.orb-1 {
+  width: 500px; height: 500px;
+  background: radial-gradient(circle, rgba(201,169,110,0.10) 0%, transparent 70%);
+  top: -150px; right: -100px;
+}
+.orb-2 {
+  width: 400px; height: 400px;
+  background: radial-gradient(circle, rgba(100,120,200,0.07) 0%, transparent 70%);
+  bottom: -100px; left: -80px;
+  animation-delay: -4s;
+}
+@keyframes floatOrb {
+  0%,100% { transform: translateY(0) scale(1); }
+  50%     { transform: translateY(-28px) scale(1.05); }
+}
+.grid-overlay {
+  position: absolute; inset: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+  background-size: 60px 60px;
+  pointer-events: none;
+}
+
+/* ─── Container ─── */
+.card-container {
+  width: 100%;
+  max-width: 480px;
+  position: relative;
+  z-index: 1;
+  animation: fadeInUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(28px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ─── Header ─── */
+.card-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 20px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--border);
+  position: relative;
+}
+.card-header::after {
+  content: '';
+  position: absolute;
+  bottom: -1px; left: 0;
+  width: 60px; height: 2px;
+  background: linear-gradient(90deg, var(--gold), transparent);
+}
+
+.back-btn {
+  width: 40px !important; height: 40px !important;
+  color: var(--text-muted) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 10px !important;
+  transition: all 0.25s ease !important;
+  flex-shrink: 0;
+}
+.back-btn:hover {
+  color: var(--gold) !important;
+  border-color: var(--gold) !important;
+  background: var(--accent-glow) !important;
+}
+
+.header-text { flex: 1; }
+
+.label-tag {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  color: var(--gold);
+  background: rgba(201,169,110,0.1);
+  border: 1px solid rgba(201,169,110,0.2);
+  padding: 3px 10px;
+  border-radius: 20px;
+  margin-bottom: 6px;
+}
+
+.title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2rem;
+  font-weight: 300;
+  color: var(--text-primary);
+  margin: 0;
+  line-height: 1;
+}
+
+/* ─── Customer Badge ─── */
+.customer-badge {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  background: rgba(201,169,110,0.05);
+  border: 1px solid rgba(201,169,110,0.15);
+  border-radius: 12px;
+  margin-bottom: 16px;
+  animation: fadeInUp 0.5s 0.1s cubic-bezier(0.16,1,0.3,1) both;
+}
+
+.badge-avatar {
+  width: 30px; height: 30px;
+  border-radius: 8px;
+  background: rgba(201,169,110,0.15);
+  border: 1px solid rgba(201,169,110,0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--gold);
+  flex-shrink: 0;
+}
+
+.badge-name {
+  flex: 1;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.badge-pill {
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  color: var(--gold);
+  background: rgba(201,169,110,0.1);
+  border: 1px solid rgba(201,169,110,0.2);
+  padding: 2px 8px;
+  border-radius: 20px;
+  text-transform: uppercase;
+}
+
+/* ─── Glass Card ─── */
+.glass-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 32px;
+  backdrop-filter: blur(20px);
+  box-shadow:
+    0 0 0 1px rgba(255,255,255,0.03),
+    0 20px 60px rgba(0,0,0,0.5),
+    inset 0 1px 0 rgba(255,255,255,0.06);
+}
+
+/* ─── Fields ─── */
+.field-group {
+  margin-bottom: 8px;
+  animation: fadeInUp 0.5s cubic-bezier(0.16,1,0.3,1) both;
+}
+.field-group:nth-child(1) { animation-delay: 0.15s; }
+.field-group:nth-child(2) { animation-delay: 0.22s; }
+.field-group:nth-child(3) { animation-delay: 0.29s; }
+
+.custom-field { width: 100%; }
+
+.custom-field .mat-mdc-form-field-subscript-wrapper { height: 18px; }
+
+.custom-field .mdc-floating-label {
+  color: var(--text-muted) !important;
+  font-family: 'DM Sans', sans-serif !important;
+  font-size: 13px !important;
+}
+.custom-field .mdc-floating-label--float-above {
+  color: var(--gold) !important;
+}
+
+.custom-field input.mat-mdc-input-element {
+  color: var(--text-primary) !important;
+  font-family: 'DM Sans', sans-serif !important;
+  font-size: 14px !important;
+  caret-color: var(--gold) !important;
+}
+.custom-field input::placeholder {
+  color: rgba(240,236,228,0.2) !important;
+}
+
+.custom-field .mdc-notched-outline__leading,
+.custom-field .mdc-notched-outline__notch,
+.custom-field .mdc-notched-outline__trailing {
+  border-color: var(--border) !important;
+  background: rgba(255,255,255,0.02);
+}
+.custom-field.mat-focused .mdc-notched-outline__leading,
+.custom-field.mat-focused .mdc-notched-outline__notch,
+.custom-field.mat-focused .mdc-notched-outline__trailing {
+  border-color: var(--gold) !important;
+  border-width: 1.5px !important;
+}
+.custom-field:hover .mdc-notched-outline__leading,
+.custom-field:hover .mdc-notched-outline__notch,
+.custom-field:hover .mdc-notched-outline__trailing {
+  border-color: rgba(201,169,110,0.4) !important;
+}
+.custom-field .mdc-notched-outline__leading { border-radius: 10px 0 0 10px !important; }
+.custom-field .mdc-notched-outline__trailing { border-radius: 0 10px 10px 0 !important; }
+
+.custom-field .mat-mdc-form-field-icon-suffix mat-icon {
+  color: var(--text-muted) !important;
+  font-size: 18px !important;
+  transition: color 0.25s ease;
+}
+.custom-field.mat-focused .mat-mdc-form-field-icon-suffix mat-icon {
+  color: var(--gold) !important;
+}
+
+/* ─── Actions ─── */
+.actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 24px;
+  align-items: center;
+  animation: fadeInUp 0.5s 0.35s cubic-bezier(0.16,1,0.3,1) both;
+}
+
+.btn-save {
+  flex: 1;
+  height: 48px !important;
+  background: linear-gradient(135deg, var(--gold) 0%, #a07840 100%) !important;
+  color: #0a0a0f !important;
+  font-family: 'DM Sans', sans-serif !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.05em !important;
+  border-radius: 12px !important;
+  box-shadow: 0 4px 20px rgba(201,169,110,0.3) !important;
+  transition: all 0.3s ease !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+}
+.btn-save:hover {
+  transform: translateY(-2px) !important;
+  box-shadow: 0 8px 30px rgba(201,169,110,0.45) !important;
+  background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold) 100%) !important;
+}
+.btn-save mat-icon {
+  font-size: 18px !important;
+  width: 18px !important;
+  height: 18px !important;
+}
+
+.btn-cancel {
+  height: 48px !important;
+  padding: 0 20px !important;
+  color: var(--text-muted) !important;
+  font-family: 'DM Sans', sans-serif !important;
+  font-size: 13px !important;
+  border-radius: 12px !important;
+  border: 1px solid var(--border) !important;
+  transition: all 0.25s ease !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+}
+.btn-cancel:hover {
+  color: #e85c5c !important;
+  border-color: rgba(232,92,92,0.4) !important;
+  background: rgba(232,92,92,0.05) !important;
+}
+.btn-cancel mat-icon {
+  font-size: 18px !important;
+  width: 18px !important;
+  height: 18px !important;
+}
